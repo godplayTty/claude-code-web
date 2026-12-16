@@ -1,0 +1,23 @@
+@font-face{font-family:Golos;src:url('/panel/fonts/golos-text-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0400-052F;font-display:swap}
+@font-face{font-family:Golos;src:url('/panel/fonts/golos-text-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-024F,U+2000-206F;font-display:swap}
+:root{color-scheme:light dark;--paper:#fbfaf8;--ink:#25221e;--sub:#625c55;--line:#e4e0d9;--brand:#ac391b;--code:#f1eee8}
+@media(prefers-color-scheme:dark){:root{--paper:#1d1b19;--ink:#f7f3ed;--sub:#c0bab4;--line:#403933;--brand:#ff9878;--code:#282522}}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(760px,100%);padding:0 clamp(18px,4vw,36px) 28px;background:var(--paper);color:var(--ink);font:16px/1.58 Golos,system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer,header a{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:14px;padding-block:16px}
+header{border-bottom:1px solid var(--line)}
+footer{margin-top:42px;border-top:1px solid var(--line);color:var(--sub)}
+header a:first-child{font-size:20px;letter-spacing:-.05em;color:var(--ink);font-weight:640}
+a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--brand)}
+a:hover{text-underline-offset:4px;text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+h1{font-size:clamp(34px,6vw,48px);font-weight:590;line-height:1.13;letter-spacing:-.048em;margin:40px 0 16px}
+h2{font-size:20px;line-height:1.32;margin:32px 0 12px;letter-spacing:-.025em;font-weight:580}
+p,dd{color:var(--sub);margin:10px 0}
+pre,code{font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--ink)}
+pre{background:var(--code);padding:18px;border-radius:12px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+dt{font-weight:560}
+dl>div{border-bottom:1px solid var(--line);padding-block:12px}dd{margin:3px 0}
+button{color:var(--paper);background:var(--ink);padding:11px 18px;font:inherit;border:0;border-radius:10px;min-height:46px;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.55;cursor:progress}

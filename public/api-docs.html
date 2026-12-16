@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="SEMEN4ik">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/panel/reference.css">
+  <title>API веб-панели · Claude Code</title>
+</head>
+<body>
+  <header>
+    <a href="/"><img src="/favicon.svg" width="32" height="32" alt="">Claude Code</a>
+    <a href="/">К панели</a>
+  </header>
+  <main>
+    <h1>API веб-панели</h1>
+    <p>Запуск задач через API доступен только внутри сервера. На публичном адресе панели этот маршрут закрыт. В браузере используйте чат.</p>
+    <h2>Подключение</h2>
+    <p>Создайте ключ в настройках панели. Передавайте его с сервера в заголовке <code>X-API-Key</code>. Храните ключ вне кода проекта.</p>
+    <p>Ниже приведены пути для внутреннего сервиса панели.</p>
+    <h2>Запуск задачи</h2>
+    <pre><code>POST /api/agent
+Content-Type: application/json
+X-API-Key: &lt;ключ панели&gt;
+
+{
+  "provider": "claude",
+  "projectPath": "/srv/projects/example",
+  "message": "Объясни структуру проекта",
+  "permissionMode": "plan",
+  "stream": true
+}</code></pre>
+    <p>Замените путь в примере на каталог своего проекта. Этот запрос запускает сессию и расходует лимит выбранного аккаунта.</p>
+    <dl>
+      <div><dt><code>projectPath</code></dt><dd>Полный путь к существующему проекту на сервере.</dd></div>
+      <div><dt><code>message</code></dt><dd>Текст задания для агента.</dd></div>
+      <div><dt><code>provider</code> и <code>model</code></dt><dd>Провайдер и идентификатор модели. Если модель не указана, агент сам выберет доступную по умолчанию.</dd></div>
+      <div><dt><code>permissionMode</code></dt><dd>Укажите режим явно. Для Claude режим <code>plan</code> подходит для изучения проекта. По умолчанию API выбирает <code>bypassPermissions</code>, при котором агент может вносить изменения без подтверждения.</dd></div>
+      <div><dt><code>stream</code></dt><dd>При <code>true</code> ответ приходит по частям. При <code>false</code> запрос ждёт итоговый ответ.</dd></div>
+      <div><dt><code>effort</code></dt><dd>Уровень рассуждения, если выбранная модель его поддерживает. Необязательный параметр.</dd></div>
+    </dl>
+    <h2>Возможности и статус</h2>
+    <p><code>GET /api/agent/capabilities</code> возвращает режимы доступа для установленных провайдеров.</p>
+    <p><code>GET /api/agent/sessions/{sessionId}</code> возвращает состояние сессии. Если <code>processing</code> равно <code>true</code>, задача ещё выполняется.</p>
+    <h2>Если запрос не проходит</h2>
+    <p>При коде 400 проверьте параметры, при 401 — ключ. С внешнего адреса сервер вернёт 403. Код 409 означает, что в сессии уже выполняется задача.</p>
+  </main>
+  <footer>
+    <span>Автор веб-панели — SEMEN4ik</span>
+    <a href="https://semen4ik.online/" target="_blank" rel="noopener noreferrer">semen4ik.online</a>
+  </footer>
+</body>
+</html>
